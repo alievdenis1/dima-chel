@@ -457,52 +457,9 @@ class WeldLine {
 }
 
 // ========== SCROLL-TRIGGERED REVEAL ==========
+// DISABLED - was hiding content
 function setupScrollReveal() {
-  // Fade up
-  gsap.utils.toArray('[data-reveal="fade-up"]').forEach(el => {
-    gsap.from(el, {
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 85%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 60,
-      opacity: 0,
-      duration: 1,
-      ease: 'power3.out'
-    });
-  });
-
-  // Scale in
-  gsap.utils.toArray('[data-reveal="scale"]').forEach(el => {
-    gsap.from(el, {
-      scrollTrigger: {
-        trigger: el,
-        start: 'top 85%',
-        toggleActions: 'play none none reverse'
-      },
-      scale: 0.8,
-      opacity: 0,
-      duration: 0.8,
-      ease: 'back.out(1.7)'
-    });
-  });
-
-  // Stagger children
-  gsap.utils.toArray('[data-reveal="stagger"]').forEach(container => {
-    gsap.from(container.children, {
-      scrollTrigger: {
-        trigger: container,
-        start: 'top 85%',
-        toggleActions: 'play none none reverse'
-      },
-      y: 40,
-      opacity: 0,
-      duration: 0.6,
-      stagger: 0.1,
-      ease: 'power2.out'
-    });
-  });
+  // Do nothing - all content visible by default
 }
 
 // Export

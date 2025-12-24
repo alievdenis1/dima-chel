@@ -464,6 +464,12 @@ footer a:hover {
 /* --------------------------------------------------------------------------
    Ensure all sections are visible by default
    -------------------------------------------------------------------------- */
+* {
+  opacity: 1;
+  visibility: visible;
+}
+
+section,
 #services,
 #process,
 #portfolio,
@@ -474,9 +480,12 @@ footer a:hover {
 .portfolio-item,
 .benefit-card,
 .testimonial-card,
-.process-step {
+.process-step,
+[class*="card"],
+[class*="item"] {
   opacity: 1 !important;
   visibility: visible !important;
+  transform: none !important;
 }
 
 /* --------------------------------------------------------------------------

@@ -123,17 +123,15 @@
     </defs>
   </svg>
 
-  <!-- Grain Overlay -->
+  <!-- DISABLED: Grain Overlay, Cursor, Particles - were causing visibility issues -->
+  <!--
   <div class="grain-overlay fixed inset-0 pointer-events-none z-[100] opacity-[0.03]"></div>
-
-  <!-- Custom Cursor -->
   <div id="cursor" class="fixed pointer-events-none z-[9999] mix-blend-difference hidden lg:block">
     <div id="cursor-dot" class="w-2 h-2 bg-white rounded-full absolute -translate-x-1/2 -translate-y-1/2"></div>
     <div id="cursor-ring" class="w-10 h-10 border border-white rounded-full absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-150"></div>
   </div>
-
-  <!-- Particles Canvas -->
   <canvas id="particles-canvas" class="fixed inset-0 pointer-events-none z-[5]"></canvas>
+  -->
 
   <!-- ========== HEADER ========== -->
   <header class="fixed w-full top-0 z-50 transition-all duration-500" id="header">
@@ -821,9 +819,11 @@
   </footer>
 
   <!-- Scripts -->
+  <!-- DISABLED: Effects scripts - were causing visibility issues
   <script src="js/particles.js"></script>
   <script src="js/cursor.js"></script>
   <script src="js/effects.js"></script>
+  -->
   <script src="js/app.js"></script>
 </body>
 

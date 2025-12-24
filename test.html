@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Тест - ЧПУ-Сварка</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@700&family=Inter:wght@400&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: white;
+    }
+    section {
+      padding: 80px 24px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+    h2 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 32px;
+      margin-bottom: 40px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .card {
+      background: #12121a;
+      border: 1px solid #333;
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card h3 {
+      color: #ff6b35;
+      margin-bottom: 12px;
+    }
+    .card p {
+      color: #999;
+      line-height: 1.6;
+    }
+    .section-dark { background: #0a0a0f; }
+    .section-light { background: #12121a; }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section style="min-height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center;">
+    <div>
+      <h1 style="font-family: 'Unbounded', sans-serif; font-size: 48px; margin-bottom: 24px;">
+        ЧПУ-СВАРКА
+      </h1>
+      <p style="color: #999; font-size: 18px; margin-bottom: 32px;">
+        Лазерная резка, фрезеровка, сварка в Челябинске
+      </p>
+      <a href="tel:+79227510903" style="display: inline-block; background: #ff6b35; color: white; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: bold;">
+        +7 922 751 09 03
+      </a>
+    </div>
+  </section>
+
+  <!-- УСЛУГИ -->
+  <section class="section-light">
+    <h2>Услуги</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Сварка</h3>
+        <p>Полуавтоматическая, ручная дуговая и точечная сварка.</p>
+      </div>
+      <div class="card">
+        <h3>Лазерная резка</h3>
+        <p>Нержавейка, алюминий, чёрный металл до 6 мм.</p>
+      </div>
+      <div class="card">
+        <h3>Фрезеровка ЧПУ</h3>
+        <p>Обработка дерева, МДФ, пластика, алюминия.</p>
+      </div>
+      <div class="card">
+        <h3>Гравировка</h3>
+        <p>Лазерная гравировка на металле, дереве, коже.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРОЦЕСС -->
+  <section class="section-dark">
+    <h2>Как мы работаем</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>01. Заявка</h3>
+        <p>Отправьте чертёж или опишите задачу.</p>
+      </div>
+      <div class="card">
+        <h3>02. Расчёт</h3>
+        <p>Бесплатно подготовим КП в течение 1 часа.</p>
+      </div>
+      <div class="card">
+        <h3>03. Изготовление</h3>
+        <p>Изготовим в срок и доставим.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПОРТФОЛИО -->
+  <section class="section-light">
+    <h2>Наши работы</h2>
+    <div class="grid">
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?w=400&h=300&fit=crop" alt="Работа 1" style="width: 100%; border-radius: 8px; margin-bottom: 16px;">
+        <h3>Объёмные буквы</h3>
+        <p>LED-подсветка для торгового центра</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=400&h=300&fit=crop" alt="Работа 2" style="width: 100%; border-radius: 8px; margin-bottom: 16px;">
+        <h3>3D-фрезеровка</h3>
+        <p>Декоративная панель из МДФ</p>
+      </div>
+      <div class="card">
+        <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebb6122?w=400&h=300&fit=crop" alt="Работа 3" style="width: 100%; border-radius: 8px; margin-bottom: 16px;">
+        <h3>Металлоконструкция</h3>
+        <p>Лазерная резка + сварка</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ПРЕИМУЩЕСТВА -->
+  <section class="section-dark">
+    <h2>Почему мы</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Быстро</h3>
+        <p>От 1 до 5 дней</p>
+      </div>
+      <div class="card">
+        <h3>Точно</h3>
+        <p>До 0.1 мм</p>
+      </div>
+      <div class="card">
+        <h3>Выгодно</h3>
+        <p>Без посредников</p>
+      </div>
+      <div class="card">
+        <h3>5+ лет опыта</h3>
+        <p>Сотни проектов</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ОТЗЫВЫ -->
+  <section class="section-light">
+    <h2>Отзывы</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Иван Петров</h3>
+        <p>«Заказывали вывески для пяти точек. Сделали в срок!»</p>
+      </div>
+      <div class="card">
+        <h3>Алексей С.</h3>
+        <p>«Точные детали из алюминия. Через 2 дня готово!»</p>
+      </div>
+      <div class="card">
+        <h3>Марина К.</h3>
+        <p>«Интерьерная стена с подсветкой. Все спрашивают где!»</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- КОНТАКТЫ -->
+  <section class="section-dark" style="text-align: center;">
+    <h2>Связаться</h2>
+    <p style="color: #999; margin-bottom: 32px;">Напишите или позвоните</p>
+    <a href="tel:+79227510903" style="display: inline-block; background: #ff6b35; color: white; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: bold; margin-right: 16px;">
+      +7 922 751 09 03
+    </a>
+    <a href="https://wa.me/79227510903" style="display: inline-block; background: transparent; color: white; padding: 16px 32px; border-radius: 8px; text-decoration: none; font-weight: bold; border: 2px solid #666;">
+      WhatsApp
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer style="background: #12121a; padding: 32px 24px; text-align: center; border-top: 1px solid #333;">
+    <p style="color: #666;">© 2025 ЧПУ-Сварка. Челябинск.</p>
+  </footer>
+
+</body>
+</html>
