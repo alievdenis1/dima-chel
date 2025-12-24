@@ -123,15 +123,17 @@
     </defs>
   </svg>
 
-  <!-- DISABLED: Grain Overlay, Cursor, Particles - were causing visibility issues -->
-  <!--
+  <!-- Grain Overlay - subtle texture -->
   <div class="grain-overlay fixed inset-0 pointer-events-none z-[100] opacity-[0.03]"></div>
+
+  <!-- Custom Cursor (desktop only) -->
   <div id="cursor" class="fixed pointer-events-none z-[9999] mix-blend-difference hidden lg:block">
     <div id="cursor-dot" class="w-2 h-2 bg-white rounded-full absolute -translate-x-1/2 -translate-y-1/2"></div>
     <div id="cursor-ring" class="w-10 h-10 border border-white rounded-full absolute -translate-x-1/2 -translate-y-1/2 transition-transform duration-150"></div>
   </div>
-  <canvas id="particles-canvas" class="fixed inset-0 pointer-events-none z-[5]"></canvas>
-  -->
+
+  <!-- Particles Canvas - welding sparks (above content but transparent) -->
+  <canvas id="particles-canvas" class="fixed inset-0 pointer-events-none z-[60]"></canvas>
 
   <!-- ========== HEADER ========== -->
   <header class="fixed w-full top-0 z-50 transition-all duration-500" id="header">
@@ -148,7 +150,7 @@
         </a>
 
         <!-- Desktop Navigation -->
-        <nav class="hidden lg:flex items-center space-x-12">
+        <nav class="hidden xl:flex items-center space-x-12">
           <a href="#services" class="nav-link magnetic-element" data-strength="0.2">Услуги</a>
           <a href="#portfolio" class="nav-link magnetic-element" data-strength="0.2">Работы</a>
           <a href="#benefits" class="nav-link magnetic-element" data-strength="0.2">Почему мы</a>
@@ -167,7 +169,7 @@
         </div>
 
         <!-- Mobile Menu Button -->
-        <button class="lg:hidden p-2" id="mobile-menu-btn" aria-label="Меню">
+        <button class="xl:hidden p-2" id="mobile-menu-btn" aria-label="Меню">
           <div class="w-6 h-5 relative flex flex-col justify-between">
             <span class="w-full h-0.5 bg-white transition-all origin-left" id="menu-line-1"></span>
             <span class="w-full h-0.5 bg-white transition-all" id="menu-line-2"></span>
@@ -178,7 +180,13 @@
     </div>
 
     <!-- Mobile Menu -->
-    <div class="lg:hidden fixed inset-0 bg-dark/98 backdrop-blur-xl z-40 translate-x-full transition-transform duration-500" id="mobile-menu">
+    <div class="xl:hidden fixed inset-0 bg-dark/98 backdrop-blur-xl z-40 translate-x-full transition-transform duration-500" id="mobile-menu">
+      <!-- Close Button -->
+      <button class="absolute top-6 right-6 p-2 text-white hover:text-spark transition-colors" id="mobile-menu-close" aria-label="Закрыть меню">
+        <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+        </svg>
+      </button>
       <nav class="flex flex-col items-center justify-center h-full space-y-8 text-2xl">
         <a href="#services" class="mobile-nav-link">Услуги</a>
         <a href="#portfolio" class="mobile-nav-link">Работы</a>
@@ -191,7 +199,7 @@
 
   <main>
     <!-- ========== HERO SECTION ========== -->
-    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden">
+    <section id="hero" class="relative min-h-screen flex items-center justify-center overflow-hidden pt-24 lg:pt-28">
       <!-- Background Layers -->
       <div class="absolute inset-0 bg-gradient-to-b from-dark via-dark-light to-dark"></div>
 
@@ -253,7 +261,7 @@
           </div>
 
           <!-- Stats -->
-          <div class="flex flex-wrap justify-center gap-8 lg:gap-16 mt-16 hero-stats">
+          <div class="flex flex-wrap justify-center gap-8 lg:gap-16 mt-16 mb-16 lg:mb-24 hero-stats">
             <div class="text-center">
               <div class="font-heading font-bold text-3xl lg:text-4xl text-spark stat-number" data-value="5">0</div>
               <div class="text-metal text-sm mt-1">лет опыта</div>
@@ -270,15 +278,6 @@
         </div>
       </div>
 
-      <!-- Scroll Indicator -->
-      <div class="absolute bottom-8 left-1/2 -translate-x-1/2 scroll-indicator">
-        <a href="#services" class="flex flex-col items-center text-metal hover:text-white transition-colors">
-          <span class="text-xs tracking-widest uppercase mb-2">Скролл</span>
-          <div class="w-6 h-10 border border-metal/50 rounded-full flex justify-center pt-2">
-            <div class="w-1 h-2 bg-spark rounded-full animate-scroll-down"></div>
-          </div>
-        </a>
-      </div>
     </section>
 
     <!-- ========== SERVICES SECTION ========== -->
@@ -515,7 +514,7 @@
 
           <!-- Item 4 -->
           <div class="portfolio-item" style="position: relative; overflow: hidden; border-radius: 16px; aspect-ratio: 4/3; cursor: pointer;">
-            <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebb6122?w=600&h=450&fit=crop"
+            <img src="https://images.unsplash.com/photo-1565793298595-6a879b1d9492?w=600&h=450&fit=crop"
                  alt="Металлоконструкция"
                  style="width: 100%; height: 100%; object-fit: cover; transition: transform 0.7s;">
             <div style="position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,15,0.9) 0%, transparent 50%); padding: 24px; display: flex; flex-direction: column; justify-content: flex-end;">
@@ -819,11 +818,9 @@
   </footer>
 
   <!-- Scripts -->
-  <!-- DISABLED: Effects scripts - were causing visibility issues
   <script src="js/particles.js"></script>
   <script src="js/cursor.js"></script>
   <script src="js/effects.js"></script>
-  -->
   <script src="js/app.js"></script>
 </body>
 

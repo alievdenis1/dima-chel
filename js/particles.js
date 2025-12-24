@@ -207,8 +207,16 @@ class ParticleSystem {
 
   resize() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+    // Set canvas internal size (for sharp rendering)
     this.canvas.width = window.innerWidth * dpr;
     this.canvas.height = window.innerHeight * dpr;
+
+    // Set CSS size (for correct mouse coordinates)
+    this.canvas.style.width = window.innerWidth + 'px';
+    this.canvas.style.height = window.innerHeight + 'px';
+
+    // Scale context to match DPR
     this.ctx.scale(dpr, dpr);
   }
 
@@ -331,7 +339,7 @@ class ParticleSystem {
 
   // Ambient falling sparks (like welding slag)
   ambientSparks() {
-    if (Math.random() > 0.95 && this.particles.length < this.maxParticles * 0.5) {
+    if (Math.random() > 0.975 && this.particles.length < this.maxParticles * 0.5) {
       const x = Math.random() * window.innerWidth;
       this.emit(x, -10, {
         angle: Math.PI / 2 + (Math.random() - 0.5) * 0.5,
@@ -369,9 +377,11 @@ class ParticleSystem {
   }
 
   update() {
-    // Clear with slight fade for trail effect
-    this.ctx.fillStyle = 'rgba(10, 10, 15, 0.15)';
+    // Clear canvas with fade for trail effect (transparent background)
+    this.ctx.globalCompositeOperation = 'destination-out';
+    this.ctx.fillStyle = 'rgba(0, 0, 0, 0.1)';
     this.ctx.fillRect(0, 0, window.innerWidth, window.innerHeight);
+    this.ctx.globalCompositeOperation = 'source-over';
 
     // Update emitters
     this.updateEmitters();
@@ -437,12 +447,17 @@ function initParticles() {
     return null;
   }
 
+  console.log('Canvas found:', canvas.width, 'x', canvas.height);
+
   particleSystem = new ParticleSystem(canvas);
   particleSystem.start();
+
+  console.log('Particle system started, max particles:', particleSystem.maxParticles);
 
   // Initial burst
   setTimeout(() => {
     particleSystem.burst(window.innerWidth / 2, window.innerHeight / 3, 50);
+    console.log('Initial burst triggered');
   }, 500);
 
   return particleSystem;
